@@ -77,18 +77,30 @@ Read the universal standards first, then read the section for the area you are c
 
 28. Extend the existing e2e harness and infrastructure. Do not call raw `kubectl` or the raw Kubernetes client outside `test/e2e/infra/k8s/`.
 
+## E2E test standards
+
+Read `test/e2e/GUIDELINES.md`, `test/e2e/AGENTS.md`, and `test/AGENTS.md` before changing e2e tests.
+
+29. Reuse existing harness and test utilities. Move helpers shared across suites into `test/harness/e2e/`; do not duplicate infrastructure logic or create new harness files without team approval.
+30. Keep Ginkgo `It` bodies free of inline or anonymous functions. Extract named helper functions at the bottom of the file.
+31. Do not call `Expect()` or other assertions from helper functions. Helpers return values or errors; test bodies and suite hooks assert on them.
+32. Put constants and package-level variables at the top, specs in the middle, and helpers at the bottom. Give every helper a doc comment and extract repeated literals into constants.
+33. Use `testutil.TIMEOUT` and `testutil.POLLING` (or suite-specific constants) and `WithArguments` for parameterized polling callbacks. Do not use hardcoded sleeps.
+34. Clean up every resource a test creates. Report cleanup failures, for example with `GinkgoWriter.Printf`, instead of silently discarding them.
+35. Use descriptive `Describe`, `Context`, and `It` strings and follow existing label conventions. Add a suite `README.md` for special setup and document new environment variables in `test/e2e/README.md`.
+
 ## Deployment standards
 
-29. Generate Helm metadata from `.gotmpl` sources. Do not hand-edit generated chart files.
-30. Keep quadlet unit ordering and configuration in sync with deployment scripts, preserving idempotency and error handling.
+36. Generate Helm metadata from `.gotmpl` sources. Do not hand-edit generated chart files.
+37. Keep quadlet unit ordering and configuration in sync with deployment scripts, preserving idempotency and error handling.
 
 ## Review scope
 
-31. Treat review-scope growth as a judgment call, not a counting exercise. Before expanding a fix, note whether it adds new files, new test files, or crosses subsystems, and explain why the existing files are insufficient. Pause and ask when the change is broader than the underlying finding.
-32. Classify each review finding as correctness, coverage, or style. Correctness findings may expand the diff; coverage and style findings should reuse existing files unless they test a new boundary.
-33. Prefer extending an existing test file over creating a new one. Create a new test file only for a new package, a new integration boundary, or a distinct external contract.
-34. Report generated files separately from hand-written files so the diff’s apparent size is not misleading.
-35. When a change crosses more than three subsystems, add a one-paragraph impact note naming the affected areas and why the feature requires them. If the impact is review-driven rather than feature-required, ask before proceeding.
+38. Treat review-scope growth as a judgment call, not a counting exercise. Before expanding a fix, note whether it adds new files, new test files, or crosses subsystems, and explain why the existing files are insufficient. Pause and ask when the change is broader than the underlying finding.
+39. Classify each review finding as correctness, coverage, or style. Correctness findings may expand the diff; coverage and style findings should reuse existing files unless they test a new boundary.
+40. Prefer extending an existing test file over creating a new one. Create a new test file only for a new package, a new integration boundary, or a distinct external contract.
+41. Report generated files separately from hand-written files so the diff’s apparent size is not misleading.
+42. When a change crosses more than three subsystems, add a one-paragraph impact note naming the affected areas and why the feature requires them. If the impact is review-driven rather than feature-required, ask before proceeding.
 
 ## Verification
 
