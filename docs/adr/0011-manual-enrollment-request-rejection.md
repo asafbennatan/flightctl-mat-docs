@@ -8,11 +8,11 @@ Rejection applies only to pending Enrollment Requests and affects neither their
 enrollment certificate nor other requests or enrolled devices. It is distinct
 from enrollment-certificate revocation (ADR 0004) and from device eviction.
 
-Manual decisions carry service-generated “Manually rejected” or “Manually
-approved” reasons, the authenticated actor, and server time. Users and API
-callers do not supply these values; rejection after certificate revocation
-retains its separate reason. This makes decisions attributable without adding
-a caller-authored reason input.
+Manual decisions carry the authenticated actor and server time. Approval uses
+the service-generated “Manually approved” reason. Rejection accepts an optional
+caller-supplied reason, recorded in `status.rejection.reason`, and defaults to
+“Manually rejected” when it is omitted or blank; revocation denial retains its
+separate service-generated reason. Callers cannot forge the actor or time.
 
 A manually rejected request can later be explicitly approved by an
 administrator, subject to credential validity and revocation checks. Agent
