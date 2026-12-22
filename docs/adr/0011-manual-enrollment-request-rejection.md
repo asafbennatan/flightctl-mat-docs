@@ -8,11 +8,11 @@ Rejection applies only to pending Enrollment Requests and affects neither their
 enrollment certificate nor other requests or enrolled devices. It is distinct
 from enrollment-certificate revocation (ADR 0004) and from device eviction.
 
-Manual decisions carry service-generated “Manually rejected” or “Manually
-approved” reasons, the authenticated actor, and server time. Users and API
-callers do not supply these values; rejection after certificate revocation
-retains its separate reason. This makes decisions attributable without adding
-a caller-authored reason input.
+Manual decisions carry the authenticated actor and server time. Approval uses
+the service-generated “Manually approved” reason. Rejection accepts an optional
+caller-supplied reason, recorded in `status.rejection.reason`, and defaults to
+“Manually rejected” when it is omitted or blank; revocation denial retains its
+separate service-generated reason. Callers cannot forge the actor or time.
 
 A manually rejected request can later be explicitly approved by an
 administrator, subject to credential validity and revocation checks. Agent
@@ -21,6 +21,13 @@ terminal rejection was rejected because an administrator needs to correct a
 mistake; automatic reopening was rejected because it would override the human
 decision.
 
+Denial caused by enrollment-credential revocation is different from manual
+rejection: it is final for the affected request. The revocation consequence
+worker sets the `Denied` condition, and a later approval returns a conflict.
+Recovery requires deleting the Enrollment Request and enrolling again with a
+credential that has not been revoked. The explicit-approval override applies
+only to manual rejection.
+
 For concurrent approval and rejection, the first committed decision wins and
 the competitor receives a conflict. A committed rejection prevents stale
 automatic approval, while a committed approval makes rejection invalid because
@@ -28,10 +35,9 @@ the request is no longer pending. Explicit later manual override is a new
 decision, not successful completion of a stale competing operation.
 
 Rejection survives agent restarts, repeated submissions, and updates to the
-existing request. Deletion of a rejected request is refused: otherwise deletion
-and recreation could bypass the human decision through automatic approval.
-Recovery requires explicit administrator approval of the existing rejected
-request.
+existing request. Deletion of a rejected request is allowed when no Device
+exists; it is refused while an enrolled Device still exists. Recovery can
+instead use explicit administrator approval of the existing rejected request.
 
 A device in the field must discover later administrator approval and complete
 enrollment without an operator restarting it. It continues periodic status
