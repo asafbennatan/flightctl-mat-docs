@@ -60,9 +60,8 @@ Add an enrollment-only revocation subresource to the existing CertificateSigning
 - Recheck revocation in Enrollment Request create, update, approval, TPM completion, and final admission paths so established connections cannot complete new enrollment after revocation.
 - Use the issuing-CSR binding stored on the Enrollment Request by the admission pipeline. Do not introduce a new public binding method or a new CSR verification step.
 - Project pending Enrollment Requests bound to a revoked CSR as rejected by the consequence worker. Denial is final for the request; a later approval returns a conflict.
-- Persist the rejected Enrollment Request condition through the consequence worker using the repository’s normal typed mutation behavior.
-- Flag automatically onboarded Devices using the existing same-name Enrollment Request-to-Device relationship and automatic-approval provenance.
-- Do not flag manually approved Devices in this part.
+- Persist the rejected Enrollment Request condition through the consequence worker using the store's bounded bulk denial update.
+- Flag Devices whose same-name Enrollment Request records the revoked credential, including Devices approved manually before the worker processes the revocation.
 - Do not remove Devices, stop management-certificate renewal, quarantine Devices, or change service-client authentication.
 - Commit immutable revocation state and its audit event together in one narrow transaction; publish the event after commit.
 - Use the existing durable event row plus worker/task queue and checkpoint; no separate outbox or work-record table is required.

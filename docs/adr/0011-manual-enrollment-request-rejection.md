@@ -35,10 +35,9 @@ the request is no longer pending. Explicit later manual override is a new
 decision, not successful completion of a stale competing operation.
 
 Rejection survives agent restarts, repeated submissions, and updates to the
-existing request. Deletion of a rejected request is refused: otherwise deletion
-and recreation could bypass the human decision through automatic approval.
-Recovery requires explicit administrator approval of the existing rejected
-request.
+existing request. Deletion of a rejected request is allowed when no Device
+exists; it is refused while an enrolled Device still exists. Recovery can
+instead use explicit administrator approval of the existing rejected request.
 
 A device in the field must discover later administrator approval and complete
 enrollment without an operator restarting it. It continues periodic status
