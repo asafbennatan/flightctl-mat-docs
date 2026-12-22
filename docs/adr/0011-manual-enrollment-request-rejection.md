@@ -21,9 +21,12 @@ terminal rejection was rejected because an administrator needs to correct a
 mistake; automatic reopening was rejected because it would override the human
 decision.
 
-The same explicit-approval rule applies to a request denied because its
-enrollment credential was revoked; denial does not create a terminal approval
-block. The approval path must still validate the bound credential.
+Denial caused by enrollment-credential revocation is different from manual
+rejection: it is final for the affected request. The revocation consequence
+worker sets the `Denied` condition, and a later approval returns a conflict.
+Recovery requires deleting the Enrollment Request and enrolling again with a
+credential that has not been revoked. The explicit-approval override applies
+only to manual rejection.
 
 For concurrent approval and rejection, the first committed decision wins and
 the competitor receives a conflict. A committed rejection prevents stale

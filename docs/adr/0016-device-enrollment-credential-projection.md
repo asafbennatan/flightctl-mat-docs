@@ -19,3 +19,9 @@ live link. The projection is deliberately denormalized only for revocation
 state: agent and administrator status writes cannot replace it, and it records
 committed revocation state rather than authorizing new admission or redefining
 that relationship.
+
+An administrator can dismiss the revocation flag on a Device. Dismissal is
+recorded in `status.enrollmentCredential.override`, removes the
+`EnrollmentCredentialRevoked` condition, and is preserved by later revocation
+passes. It does not change the credential's revocation or the Enrollment
+Request's denial.
