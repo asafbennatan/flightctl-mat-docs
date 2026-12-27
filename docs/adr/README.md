@@ -11,7 +11,6 @@ record supersedes it and the old file is deleted; git history keeps it.
 | --- | --- | --- | --- | --- |
 | [0001](0001-image-digests-and-delta-outcomes.md) | Keep observed image digests separate from delta outcomes | (unscoped) | — | — |
 | [0002](0002-authprovider-prompt-contract.md) | Distinguish absent and empty authorization prompts | (unscoped) | — | — |
-| [0003](0003-enrollment-csr-as-credential-identity.md) | Reuse the enrollment CSR as the credential identity | (unscoped) | — | — |
 | [0004](0004-enrollment-revocation-at-mtls-without-eviction.md) | Enforce enrollment revocation at mTLS without eviction | (unscoped) | — | — |
 | [0005](0005-restricted-cel-exact-one-match-policies.md) | Restricted CEL policies with exact-one-match enforcement | (unscoped) | — | — |
 | [0006](0006-hybrid-label-seal-at-automatic-approval.md) | Hybrid label seal at automatic approval | (unscoped) | — | — |
@@ -27,5 +26,6 @@ record supersedes it and the old file is deleted; git history keeps it.
 | [0017](0017-manual-revoked-credential-flag-override.md) | Allow manual override of a Device's revoked-credential flag | (unscoped) | — | — |
 | [0018](0018-objects-are-identified-by-uid-not-by-name.md) | Objects are identified by UID, not by name | `internal/store/**`, `internal/migration/**`, `internal/imagebuilder_api/store/**`, `internal/service/**`, `internal/tasks/**` | EDM-4864 design §4.2 | — |
 | [0019](0019-schema-changes-work-with-the-previous-version.md) | Schema changes work with the previous version still running | `internal/store/**`, `internal/migration/**`, `internal/imagebuilder_api/store/**` | EDM-4864 design §4.2 | — |
+| [0020](0020-the-enrollment-certificate-is-its-signing-request.md) | The enrollment certificate is its signing request, identified by UID | `internal/service/certificatesigningrequest/**`, `internal/service/enrollmentapprovalpolicy/**`, `internal/service/enrollmentrequest/**`, `internal/store/certificatesigningrequest/**`, `internal/store/enrollmentapprovalpolicy/**`, `internal/store/enrollmentrequest/**`, `internal/store/model/certificatesigningrequest.go`, `internal/store/model/enrollmentapprovalpolicy.go`, `internal/store/model/enrollmentrequest.go`, `internal/api_server/middleware/enrollment_auth.go`, `internal/tasks/enrollment_credential_revocation.go` | EDM-4864 design §4.2 | 0003 |
 
 <!-- adr-index:end -->
