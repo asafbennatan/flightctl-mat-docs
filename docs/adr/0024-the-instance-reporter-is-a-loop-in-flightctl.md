@@ -20,5 +20,5 @@ Its startup, shutdown, configuration, and store wiring therefore belong to the p
 
 ## Consequences
 
-- The reporter uses `All` stores because an instance in the middle of a tree also reports objects from lower instances; neighboring periodic tasks remain `LocalOnly`.
+- The reporter reads the child's `all_devices` table, which contains local devices and devices learned from downstream instances; neighboring periodic tasks remain `LocalOnly`.
 - Missing or invalid reporter configuration disables reporting without affecting local operations.
