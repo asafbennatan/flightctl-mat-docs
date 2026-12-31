@@ -5,10 +5,10 @@ applies-to:
   - "internal/instance/reporter/**"
   - "internal/service/instance/**"
   - "internal/store/instance/**"
-  - "internal/store/instancesync/**"
+  - "internal/store/federateddevice/**"
+  - "internal/store/model/federateddevice.go"
   - "internal/store/model/instance_grant.go"
-  - "internal/store/model/instance_sync.go"
-  - "internal/store/model/instance_sync_org.go"
+  - "internal/instance/projection/**"
   - "internal/transport/v1beta1/instance.go"
 source: "EDM-4864 design §4.5"
 ---

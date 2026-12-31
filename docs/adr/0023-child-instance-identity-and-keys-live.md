@@ -10,7 +10,7 @@ source: "EDM-4864 design §4.1"
 
 # Child instance identity and keys live in the database
 
-The child generates its instance identity with the same random UUIDv4 scheme as object UIDs, generates a private key once, and stores them with the CSR and certificate in `instance_identity`; the private key is encrypted as a protected database field.
+The child generates a random UUIDv4 instance identity and a private key once, and stores them with the CSR and certificate in `instance_identity`; the private key is encrypted as a protected database field.
 The identity does not derive from the public key, so it survives key replacement after revocation or expiry, and the private key is never sent to the parent.
 Database persistence makes the identity survive restarts, upgrades, and restores, while an empty database intentionally creates a new instance.
 
